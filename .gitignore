@@ -1,17 +1,34 @@
-# ROS / colcon build artifacts
+# --- ROS 2 / colcon build artifacts ---
 build/
 install/
 log/
+**/COLCON_IGNORE
+**/AMENT_IGNORE
 
-# runtime ROS junk
+# --- ROS runtime ---
 .ros/
+*.bag
+*.db3
+*.mcap
 
-# python cache
+# --- Python ---
 __pycache__/
 *.pyc
 *.pyo
+*.egg-info/
+.eggs/
+.venv/
+venv/
 
-# editor backups
-*~
-*.swp
+# --- Editors / OS ---
+.vscode/
+.idea/
 .DS_Store
+*~
+
+# --- Generated maps (optional; uncomment if you DON'T want maps in git) ---
+# *.pgm
+# *.yaml
+# *.posegraph
+# *.data
+# *.png
