@@ -35,3 +35,9 @@ src/misc_backup/
 # *.pgm
 # *.yaml
 # *.png
+
+# --- Vendor repos (keep local, don't track) ---
+src/rf2o_laser_odometry/
+src/rplidar_ros/
+src/turtlebot3/
+src/witmotion_IMU_ros/
