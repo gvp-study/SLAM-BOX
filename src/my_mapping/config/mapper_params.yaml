@@ -1,0 +1,78 @@
+slam_toolbox:
+  ros__parameters:
+    # Frames
+    base_frame: base_link
+    odom_frame: odom
+    map_frame: map
+    # Simulation
+    use_sim_time: true
+    # Mode
+    mode: mapping
+    # Scan source
+    scan_topic: /scan
+    # Resolution
+    resolution: 0.05
+    # Transform publishing
+    transform_publish_period: 0.02
+
+    # Scan matching
+    scan_buffer_size: 20
+    scan_buffer_publish_threshold: 2
+    # Loop closure
+    do_loop_closing: true
+    # Transform tolerances
+    transform_tolerance: 0.1
+    transform_tolerance2: 0.01
+    # Odometry
+    odom_transform_tolerance: 0.1
+    # Throttle
+    throttle_scan: false
+    debug: false
+
+    # --- Scan matching tuning (key params for limited FOV lidar) ---
+    # How far odom can move before we force a new scan match
+    scan_match_sequential_scan_distance: 0.3
+    # How far apart scans can be for sequential matching
+    scan_match_sequential_scan_rotation: 0.2
+    # Search range for scan match (meters)
+    scan_match_search_range_x: 0.3
+    scan_match_search_range_y: 0.3
+    # Rotation search range (radians)
+    scan_match_search_range_yaw: 0.2
+    # How much to trust scan match vs odom (higher = trust scan more)
+    scan_match_penalty_x: 0.3
+    scan_match_penalty_y: 0.3
+    scan_match_penalty_yaw: 0.3
+
+    # --- Loop closure ---
+    # Min distance before considering a loop closure candidate
+    loop_match_min_run_length: 5.0
+    # Min distance between loop closure candidates
+    loop_match_min_run_length_update_scan: 1.0
+    # Search range for loop closure
+    loop_match_search_range_x: 5.0
+    loop_match_search_range_y: 5.0
+    loop_match_search_range_yaw: 1.57
+    # Min score for loop closure to accept
+    loop_match_penalty_x: 0.5
+    loop_match_penalty_y: 0.5
+    loop_match_penalty_yaw: 0.5
+    # Min matches needed
+    loop_match_min_matches: 10
+    loop_match_max_matches: 15
+
+
+    scan_match_search_range_x: 0.3
+    scan_match_search_range_y: 0.3
+    scan_match_search_range_yaw: 0.2
+    scan_match_penalty_x: 0.3
+    scan_match_penalty_y: 0.3
+    scan_match_penalty_yaw: 0.3
+    minimum_score: 0.5
+    minimum_responses: 3
+
+    # Match RPLidar A1M8 real hardware specs
+    max_laser_range: 12.0
+    min_laser_range: 0.15
+
+    
