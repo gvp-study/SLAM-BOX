@@ -26,9 +26,12 @@ venv/
 .DS_Store
 *~
 
-# --- Generated maps (optional; uncomment if you DON'T want maps in git) ---
+# --- Archives/backups ---
+*.tar.gz
+misc_backup/
+src/misc_backup/
+
+# --- Optional maps/logs (uncomment if you don't want them tracked) ---
 # *.pgm
 # *.yaml
-# *.posegraph
-# *.data
 # *.png
