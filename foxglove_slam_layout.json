@@ -1,0 +1,192 @@
+{
+  "configById": {
+    "3D!main": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 11.376001845528469,
+        "phi": 6.798029556650911,
+        "thetaOffset": 27.26600985221834,
+        "targetOffset": [
+          -1.318744859172939,
+          -1.3445106977532517,
+          -2.3303411670349554e-16
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "targetOrientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "fovy": 45,
+        "near": 0.5,
+        "far": 5000
+      },
+      "followMode": "follow-pose",
+      "scene": {},
+      "transforms": {},
+      "topics": {
+        "/map": {
+          "visible": true
+        },
+        "/slam_toolbox/graph_visualization": {
+          "visible": true
+        },
+        "/slam_toolbox/scan_visualization": {
+          "visible": false
+        }
+      },
+      "layers": {
+        "grid": {
+          "visible": true,
+          "drawBehind": false,
+          "label": "Grid",
+          "instanceId": "9adb265d-fa09-4b00-8436-e13659d9000d",
+          "layerId": "foxglove.Grid",
+          "size": 10,
+          "divisions": 10,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "publish": {
+        "type": "point",
+        "poseTopic": "/move_base_simple/goal",
+        "pointTopic": "/clicked_point",
+        "poseEstimateTopic": "/initialpose",
+        "poseEstimateXDeviation": 0.5,
+        "poseEstimateYDeviation": 0.5,
+        "poseEstimateThetaDeviation": 0.26179939
+      },
+      "imageMode": {}
+    },
+    "Plot!speed": {
+      "title": "Speed (m/s)",
+      "paths": [
+        {
+          "value": "/odometry/filtered.twist.twist.linear.x",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "EKF vx",
+          "color": "#00ff88"
+        },
+        {
+          "value": "/odom_raw.twist.twist.linear.x",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "rf2o vx",
+          "color": "#ff8800"
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "xAxisMaxValue": 30,
+      "showLegend": true,
+      "isSynced": true
+    },
+    "Plot!yawrate": {
+      "title": "Yaw Rate (rad/s)",
+      "paths": [
+        {
+          "value": "/odometry/filtered.twist.twist.angular.z",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "EKF yaw rate",
+          "color": "#00ccff"
+        },
+        {
+          "value": "/imu/data.angular_velocity.z",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "IMU gyro z",
+          "color": "#ff44ff"
+        },
+        {
+          "value": "/odom_raw.twist.twist.angular.z",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "rf2o yaw rate",
+          "color": "#ff8800"
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "xAxisMaxValue": 30,
+      "showLegend": true,
+      "isSynced": true
+    },
+    "Plot!imu_accel": {
+      "title": "IMU Acceleration",
+      "paths": [
+        {
+          "value": "/imu/data.linear_acceleration.x",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "accel X",
+          "color": "#ff3333"
+        },
+        {
+          "value": "/imu/data.linear_acceleration.y",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "accel Y",
+          "color": "#33ff33"
+        },
+        {
+          "value": "/imu/data.linear_acceleration.z",
+          "enabled": true,
+          "timestampMethod": "receiveTime",
+          "label": "accel Z",
+          "color": "#3388ff"
+        }
+      ],
+      "xAxisVal": "timestamp",
+      "xAxisMaxValue": 30,
+      "showLegend": true,
+      "isSynced": true
+    },
+    "RawMessages!topics": {
+      "topicPath": "/odometry/filtered",
+      "diffEnabled": false,
+      "diffMethod": "custom",
+      "diffTopicPath": "/odom_raw",
+      "showFullMessageForDiff": false
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "playbackConfig": {
+    "speed": 1
+  },
+  "layout": {
+    "direction": "column",
+    "first": "3D!main",
+    "second": {
+      "direction": "row",
+      "first": {
+        "first": "Plot!speed",
+        "second": "Plot!imu_accel",
+        "direction": "column"
+      },
+      "second": {
+        "first": "Plot!yawrate",
+        "second": "RawMessages!topics",
+        "direction": "column"
+      },
+      "splitPercentage": 40
+    },
+    "splitPercentage": 73.3066518965856
+  }
+}
